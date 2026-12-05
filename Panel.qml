@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 import "OpenMeteo.js" as OpenMeteo
@@ -893,7 +894,7 @@ Panel {
     id: chip
     property string label: ""
     property bool selected: false
-    property color foreground: Color.foreground
+    property color foreground: Commons.Color.foreground
     property string fontFamily: Style.font.family
     signal picked()
 
@@ -901,7 +902,7 @@ Panel {
     height: chipLabel.implicitHeight + Style.space(8)
     radius: Style.cornerRadius
     color: (chip.selected || chipArea.containsMouse)
-      ? Style.hoverFillFor(chip.foreground, Color.accent) : "transparent"
+      ? Style.hoverFillFor(chip.foreground, Commons.Color.accent) : "transparent"
     border.width: Style.spacing.hairline
     border.color: chip.foreground
     opacity: chip.selected || chipArea.containsMouse ? 1 : 0.75
@@ -1122,7 +1123,7 @@ Panel {
                   anchors.verticalCenter: parent.verticalCenter
                   radius: Math.min(4, Style.cornerRadius)
                   color: !root.savingLocation && clearLocationArea.containsMouse
-                    ? Style.hoverFillFor(root.barForeground, Color.accent) : "transparent"
+                    ? Style.hoverFillFor(root.barForeground, Commons.Color.accent) : "transparent"
 
                   Text {
                     anchors.centerIn: parent
@@ -1180,7 +1181,7 @@ Panel {
                 height: suggestionRow.implicitHeight + Style.space(12)
                 radius: Style.cornerRadius
                 color: index === root.suggestionIndex
-                  ? Style.hoverFillFor(root.barForeground, Color.accent) : "transparent"
+                  ? Style.hoverFillFor(root.barForeground, Commons.Color.accent) : "transparent"
 
                 Row {
                   id: suggestionRow
@@ -1193,7 +1194,7 @@ Panel {
                     textFormat: Text.PlainText
                     text: modelData.name
                     color: index === root.suggestionIndex
-                      ? Style.hoverStateColor(root.barForeground, Color.accent) : root.barForeground
+                      ? Style.hoverStateColor(root.barForeground, Commons.Color.accent) : root.barForeground
                     font.family: root.bar ? root.bar.fontFamily : Style.font.family
                     font.pixelSize: Style.font.body
                   }
@@ -1223,7 +1224,8 @@ Panel {
           Column {
             id: settingsColumn
             visible: root.settingsMode
-            width: parent.width
+            x: Style.space(16)
+            width: parent.width - 2 * Style.space(16)
             spacing: Style.space(14)
             focus: visible
             Keys.onEscapePressed: root.closeSettings()
@@ -1354,7 +1356,7 @@ Panel {
                 wrapMode: Text.WordWrap
                 textFormat: Text.PlainText
                 text: root.keyringError
-                color: root.bar ? root.bar.urgent : Color.urgent
+                color: root.bar ? root.bar.urgent : Commons.Color.urgent
                 font.family: root.bar ? root.bar.fontFamily : Style.font.family
                 font.pixelSize: Style.font.caption
               }
@@ -1645,7 +1647,7 @@ Panel {
             wrapMode: Text.WordWrap
             textFormat: Text.PlainText
             text: "Windy testing key — the API returns randomly shuffled data. A Professional key is required for real forecasts."
-            color: root.bar ? root.bar.urgent : Color.urgent
+            color: root.bar ? root.bar.urgent : Commons.Color.urgent
             font.family: root.bar ? root.bar.fontFamily : Style.font.family
             font.pixelSize: Style.font.caption
           }
@@ -1842,7 +1844,7 @@ Panel {
                 height: openLabel.implicitHeight + Style.space(8)
                 radius: Style.cornerRadius
                 color: openArea.containsMouse
-                  ? Style.hoverFillFor(root.barForeground, Color.accent)
+                  ? Style.hoverFillFor(root.barForeground, Commons.Color.accent)
                   : "transparent"
                 border.width: Style.spacing.hairline
                 border.color: root.barForeground
@@ -1874,7 +1876,7 @@ Panel {
                 height: Style.space(24)
                 radius: Style.cornerRadius
                 color: gearArea.containsMouse
-                  ? Style.hoverFillFor(root.barForeground, Color.accent) : "transparent"
+                  ? Style.hoverFillFor(root.barForeground, Commons.Color.accent) : "transparent"
 
                 Text {
                   anchors.centerIn: parent

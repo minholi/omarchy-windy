@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "minholi.windy",
   "name": "Windy",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "author": "Marcelo Minholi",
   "license": "MIT",
   "description": "Condition, temperature, feels-like, rain, and wind forecast in the bar, backed by Open-Meteo (default) or the Windy Point Forecast API",
@@ -23,7 +23,7 @@
       "forecast"
     ],
     "allowMultiple": false,
-    "defaultSection": "center",
+    "defaultSection": "centerEnd",
     "defaults": {
       "provider": "openmeteo",
       "model": "auto",

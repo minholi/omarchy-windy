@@ -23,7 +23,10 @@ assert.equal(manifest.kinds.length, 1);
 assert.equal(manifest.kinds[0], 'bar-widget');
 assert.equal(manifest.entryPoints.barWidget, 'BarWidget.qml');
 assert.ok(fs.existsSync(new URL('./BarWidget.qml', import.meta.url)));
-assert.ok(['left', 'center', 'right'].includes(manifest.barWidget.defaultSection));
+assert.ok(['left', 'centerBegin', 'center', 'centerEnd', 'tray', 'right']
+  .includes(manifest.barWidget.defaultSection));
+// "center" means beside the clock in Omarchy 4.5 / 4.6+; be explicit.
+assert.equal(manifest.barWidget.defaultSection, 'centerEnd');
 
 for (const row of manifest.barWidget.schema) {
   assert.ok(Object.prototype.hasOwnProperty.call(manifest.barWidget.defaults, row.key),
@@ -560,6 +563,10 @@ assert.doesNotMatch(barWidget, /\bIpcHandler\s*\{/);
 
 const panel = fs.readFileSync(new URL('./Panel.qml', import.meta.url), 'utf8');
 assert.match(panel, /^Panel\s*\{/m);
+// Qt 6.12 ships a QtQuick.Color type that shadows the unqualified singleton.
+assert.match(panel, /import qs\.Commons as Commons/);
+assert.match(panel, /Commons\.Color\./);
+assert.doesNotMatch(panel, /(?<![.\w$])Color\./);
 assert.match(panel, /ipcTarget:\s*"minholi\.windy"/);
 assert.match(panel, /manageIpc:\s*false/);
 assert.match(panel, /function\s+openFromHotkey\s*\(/);
